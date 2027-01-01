@@ -4,3 +4,10 @@
 .flip-window strong{display:block;font-size:clamp(19px,3vw,42px);letter-spacing:-.04em}
 .flip-drop{margin:4% 0;border:2px dashed #7771d7;border-radius:10px;background:#e9e7ff;text-align:center;padding:7% 2%;color:#3935a6;font-weight:650}
 .flip-file{display:flex;justify-content:space-between;align-items:center;padding:3% 1%;border-top:1px solid #d1cfe1;font-size:clamp(12px,1.5vw,20px)}.flip-file b{font-size:.8em;color:#3935a6;background:#e9e7ff;padding:3px 8px;border-radius:6px}
+.flip-teaser{padding:clamp(3rem,7vw,6rem) 0;background:#161821;color:#f4f5f8}
+.flip-teaser h2{margin:.35rem 0 .7rem;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.04em}
+.flip-teaser .eyebrow{color:#a8a4ff}
+.flip-teaser .teaser-intro,.flip-teaser .teaser-note{max-width:65ch;color:#c2c4ce}
+.flip-teaser video{display:block;width:min(100%,960px);margin:1.5rem auto 0;border-radius:14px;background:#090a0e;box-shadow:0 20px 65px #0008}
+.flip-teaser .teaser-note{margin:1rem auto 0;text-align:center;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.flip-teaser video{scroll-behavior:auto}}
