@@ -4,10 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>API Process Studio | Process Pending</title>
 <link rel="canonical" href="https://processpending.co.uk/products/apiprocessstudio/">
-<meta name="description" content="A private, local-only Mac app for testing APIs. No account, no analytics, no server of ours.">
+<meta name="description" content="A private app for testing APIs, coming soon to Mac and iPad. No account, no analytics, no server of ours.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=9">
+<link rel="stylesheet" href="/style.css?v=10">
 <script>(d=>{d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')})(document.documentElement)</script>
 <script type="module" src="/site.js?v=2"></script>
 </head>
@@ -28,46 +28,18 @@
     <a class="back" href="/index.html#tools">← All tools</a>
     <div class="hero-layout">
       <div class="hero-copy">
-        <div class="product-identity"><img src="/media/apiprocessstudio-icon.png" width="64" height="64" alt=""><div class="eyebrow">macOS / v0.1.0</div></div>
+        <div class="product-identity"><img src="/media/apiprocessstudio-icon.png" width="64" height="64" alt=""><div class="eyebrow">Coming soon / Mac and iPad</div></div>
         <h1><span class="line"><i>API Process</i></span> <span class="line"><i><span>Studio.</span></i></span></h1>
-        <p class="lead">Send a request, read the response, keep the useful ones. A private Mac app for testing APIs.</p>
-        <div class="notice"><strong>Free download · v0.1.0</strong><p>An early version, free and open source. Requires an Apple Silicon Mac running macOS 26 or later.</p></div>
-        <div class="notice heads-up"><strong>macOS will block it the first time</strong><p>It isn’t notarised by Apple, so you have to approve it once. <a href="#install">See how before you download ↓</a></p></div>
-        <a class="button" href="https://github.com/Process-Pending/APIProcessStudio/releases/download/v0.1.0/APIProcessStudio.dmg">Download API Process Studio (.dmg) ↓</a><a class="button secondary" href="https://github.com/Process-Pending/APIProcessStudio">View source on GitHub ↗</a>
+        <p class="lead">Send a request, read the response, keep the useful ones. A private app for testing APIs.</p>
+        <div class="notice"><strong>Coming soon</strong><p>We’re getting it ready for Mac and iPad. It isn’t available to download yet.</p></div>
+        <a class="button" href="#features">See what it does ↓</a><a class="button secondary" href="mailto:info@processpending.co.uk?subject=API%20Process%20Studio%20enquiry">Enquire about API Process Studio ↗</a>
       </div>
       <figure class="shot" data-stage="frame"><img src="/media/apiprocessstudio-request.png" width="1280" height="800" alt="API Process Studio with a request on the left and its JSON response, 200 OK, on the right"><figcaption>Calling a public test service.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="install" id="install" data-stage="field">
-  <div class="wrap">
-    <div class="eyebrow">Before you download</div>
-    <h2 class="display" data-words>macOS will block it the first time.</h2>
-    <p class="lead" data-reveal>That’s expected. API Process Studio isn’t notarised, which means Apple hasn’t checked it, so your Mac asks you to approve it yourself. You only do this once for each version.</p>
-    <ol class="install-steps">
-      <li data-reveal>
-        <div class="mac" role="img" aria-label="Illustration of the macOS message: API Process Studio.app Not Opened, with a Done button"><div class="mac-alert"><img src="/media/apiprocessstudio-icon.png" width="44" height="44" alt=""><b>“API Process Studio.app”<br>Not Opened</b><span>Apple could not verify “API Process Studio.app” is free of malware that may harm your Mac or compromise your privacy.</span><i>Done</i></div></div>
-        <h3>Open it once</h3>
-        <p>Open the .dmg and drag API Process Studio to Applications. Open it from there. When you see this message, click <strong>Done</strong>.</p>
-      </li>
-      <li data-reveal>
-        <div class="mac" role="img" aria-label="Illustration of Privacy &amp; Security in System Settings, with the Open Anyway button highlighted"><div class="mac-settings"><b>Security</b><div class="mac-row"><span>“API Process Studio.app” was blocked to protect your Mac.</span><i>Open Anyway</i></div></div></div>
-        <h3>Click Open Anyway</h3>
-        <p>Go to <strong>System Settings → Privacy &amp; Security</strong> and scroll down to Security. Click <strong>Open Anyway</strong>. The button only stays for about an hour, so if it’s gone, open the app again.</p>
-      </li>
-      <li data-reveal>
-        <div class="mac" role="img" aria-label="Illustration showing that API Process Studio is ready to use"><div class="mac-done"><img src="/media/apiprocessstudio-icon.png" width="64" height="64" alt=""><b>Ready to use</b></div></div>
-        <h3>Confirm it’s you</h3>
-        <p>Choose <strong>Open Anyway</strong> again, then use Touch ID or your Mac password. After that, it opens normally.</p>
-      </li>
-    </ol>
-    <p class="fine">Illustrations based on macOS 27. Only do this for apps you trust, downloaded from the maker’s own site.</p>
-    <a class="button" href="https://github.com/Process-Pending/APIProcessStudio/releases/download/v0.1.0/APIProcessStudio.dmg">Download API Process Studio (.dmg) ↓</a>
-  </div>
-</section>
-
-<section class="story" data-stage="field">
+<section class="story" id="features" data-stage="field">
   <div class="wrap">
     <div class="eyebrow">What it does</div>
     <h2 class="display" data-words>Test an API without signing up for anything.</h2>
@@ -94,7 +66,7 @@
     <h2 class="display" data-words>Nothing is sent to us.</h2>
     <ol class="flow">
       <li data-reveal><span>It connects only when you press Send.<small>The request goes to the address you chose, or one it redirects to. There’s no account, analytics, advert or update check.</small></span></li>
-      <li data-reveal><span>Your keys are encrypted.<small>Passwords, tokens and secrets are kept in your Mac’s Keychain. They are never written to history, and they’re left out of exports unless you choose to include them.</small></span></li>
+      <li data-reveal><span>Your keys are encrypted.<small>Passwords, tokens and secrets are kept in Apple’s Keychain on your device. They are never written to history, and they’re left out of exports unless you choose to include them.</small></span></li>
       <li data-reveal><span>You can check for yourself.<small>Network Activity lists every connection the app has made, with the server, encryption and timing.</small></span></li>
     </ol>
   </div>
@@ -112,11 +84,11 @@
 <section class="next">
   <div class="wrap next-layout">
     <div>
-      <h2 class="display" data-words>Ready to try it?</h2>
-      <p class="lead" data-reveal>It’s free, and there’s no account to create. macOS will block it the first time, so <a href="#install">read the three steps</a> first.</p>
-      <a class="button" href="https://github.com/Process-Pending/APIProcessStudio/releases/download/v0.1.0/APIProcessStudio.dmg">Download the .dmg ↓</a>
+      <h2 class="display" data-words>Coming soon.</h2>
+      <p class="lead" data-reveal>We plan to sell it on the App Store and here on our website. We’ll share the price and release date when it’s ready.</p>
+      <a class="button" href="mailto:info@processpending.co.uk?subject=API%20Process%20Studio%20enquiry">Enquire about API Process Studio ↗</a>
     </div>
-    <div class="notice" data-reveal><strong>Release status: v0.1.0, early version</strong><p>For Apple Silicon Macs running macOS 26 or later. Tested on macOS 27, but not yet on macOS 26.</p><p>Not notarised by Apple, so macOS blocks the first launch.</p><p><a href="https://github.com/Process-Pending/APIProcessStudio/releases/tag/v0.1.0">Release notes and checksum ↗</a></p><p>Licence: MIT, a free and open source licence.</p><p>Found a problem? <a href="/report-bug/">Report a bug</a>.</p></div>
+    <div class="notice" data-reveal><strong>Release status: in development</strong><p>Planned for Apple silicon Macs running macOS 26 or later, and iPads running iPadOS 26 or later.</p><p>Features and appearance may change before release. The pictures on this page show the Mac version.</p></div>
   </div>
 </section>
 
