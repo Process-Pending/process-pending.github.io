@@ -142,6 +142,20 @@ footer{border-top:1px solid #343b40;background:var(--bg);color:var(--muted);font
 .flow{list-style:none;counter-reset:f;margin:clamp(40px,6vw,90px) 0 0;padding:0}
 .flow li{counter-increment:f;display:grid;grid-template-columns:minmax(70px,.14fr) 1fr;align-items:baseline;gap:20px;border-top:2px solid var(--ink);padding:clamp(18px,2.2vw,32px) 0;font-size:clamp(22px,3.1vw,46px);font-weight:700;letter-spacing:-.025em;line-height:1.12;transition:padding .6s var(--ease)}
 .flow li:before{content:counter(f);font-weight:900;font-stretch:125%;font-size:1.25em}
+/* First-launch guide, with drawn macOS windows */
+.heads-up{border-left:4px solid var(--lime)}.notice+.heads-up{margin-top:12px}
+.install{padding:clamp(60px,9vw,130px) 0}.install .lead{margin:30px 0 clamp(40px,5vw,70px)}.install .button{margin-top:22px}
+.install-steps{list-style:none;counter-reset:s;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.install-steps h3{font-size:clamp(22px,1.9vw,30px);margin:26px 0 12px}.install-steps h3:before{counter-increment:s;content:counter(s) ". ";color:var(--lime)}
+.install-steps p{margin:0}.install-steps p strong{color:var(--text)}
+.mac{height:290px;display:grid;place-items:center;padding:18px;border-radius:16px;border:1px solid #465057;background:linear-gradient(135deg,#334239,#18232b 60%,#455b43);font:13px/1.35 -apple-system,system-ui,sans-serif;color:#eee}
+.mac b{font-weight:650}.mac i{font-style:normal;font-weight:550;text-align:center}
+.mac-alert{width:min(100%,236px);padding:16px;border-radius:20px;background:#323433;box-shadow:0 18px 40px #0007;display:grid;gap:10px}
+.mac-alert span{font-size:12px}.mac-alert i{background:#3b74f5;color:#fff;border-radius:20px;padding:5px}
+.mac-settings{width:min(100%,340px);padding:16px;border-radius:14px;background:#232524;box-shadow:0 18px 40px #0007}
+.mac-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:12px;border-radius:10px;background:#2f3130}
+.mac-row i{flex:none;background:#4a4d4b;border-radius:7px;padding:5px 11px;outline:3px solid var(--lime);outline-offset:3px}
+.mac-done{display:grid;gap:14px;justify-items:center;font-size:16px}.mac-done b:before{content:"✓ ";color:var(--lime)}
 .next{padding:calc(var(--amp) + clamp(80px,10vw,150px)) 0 clamp(80px,10vw,150px)}
 .next-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:end}
 .next .lead{margin:30px 0 0}.next .notice{padding:26px 28px}
@@ -198,6 +212,7 @@ footer{border-top:1px solid #343b40;background:var(--bg);color:var(--muted);font
 
 /* ---------- small screens ---------- */
 @media (max-width:960px){
+  .install-steps{grid-template-columns:minmax(0,1fr)}.install-steps li{max-width:560px}.mac{height:auto;min-height:220px}
   .showcase,.product-hero .hero-layout,.next-layout,.about-row,.contact,.deposit{grid-template-columns:minmax(0,1fr)}
   .home-hero .hero-layout{grid-template-columns:minmax(0,1fr);align-content:end;gap:10px}
   .hero-orbit{order:-1;aspect-ratio:auto;height:38svh;max-width:560px;margin:auto}
