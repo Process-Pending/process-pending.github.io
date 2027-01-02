@@ -23,3 +23,9 @@
 .flip-image-link{display:grid;place-items:center;min-height:0;height:100%;width:100%;border-radius:12px}
 .flip-image-link:focus-visible{outline:3px solid #a6ff00;outline-offset:-3px}
 @media(max-width:700px){.flip-gallery-image{height:480px}}
+
+/* Match the SnipSnippedy showcase frame around the native iPad capture. */
+.flip-showcase-screen{aspect-ratio:auto;background:#18232b}
+.flip-showcase-screen img{display:block;width:100%;height:auto}
+.flip-showcase-frame .demo-caption{margin:12px 0 2px;color:var(--text)}
+.flip-showcase-frame .demo-top{flex-wrap:wrap}
