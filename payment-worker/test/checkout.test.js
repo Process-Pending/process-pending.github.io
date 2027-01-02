@@ -116,3 +116,25 @@ test('live payments require explicit enablement and a webhook ID', async t => {
   const response = await worker.fetch(config(), { ...live, ENABLE_LIVE_PAYMENTS: 'yes', PAYPAL_WEBHOOK_ID: 'test-webhook' });
   assert.equal((await response.json()).environment, 'live');
 });
+test('donations use the selected amount and require matching captures', async t => {
+  const calls = [];
+  const amount = { currency_code: 'GBP', value: '12.50' };
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push({ url, options });
+    if (url.endsWith('/token')) return Response.json({ access_token: 'test-token', expires_in: 3600 });
+    if (url.endsWith('/capture')) {
+      const order = paidOrder(); order.purchase_units[0].payments.captures[0].amount = amount;
+      return Response.json(order);
+    }
+    return Response.json({ id: orderId });
+  });
+  const checkout = new Checkout({ storage: storage() }, { ...env, PAYPAL_CLIENT_ID: 'donation-test' });
+  const body = { checkoutId: id, kind: 'donation', amount: '12.50', message: 'Thanks' };
+  assert.equal((await checkout.fetch(req('create', { ...body, amount: '-1.00' }))).status, 400);
+  assert.equal((await checkout.fetch(req('create', body))).status, 200);
+  const payload = JSON.parse(calls.find(c => c.url.endsWith('/orders')).options.body);
+  assert.equal(payload.purchase_units[0].amount.value, '12.50');
+  assert.equal(payload.purchase_units[0].items[0].category, 'DONATION');
+  assert.equal((await checkout.fetch(req('create', { ...body, amount: '10.00' }))).status, 409);
+  assert.equal((await (await checkout.fetch(req('capture', { orderId }))).json()).status, 'COMPLETED');
+});

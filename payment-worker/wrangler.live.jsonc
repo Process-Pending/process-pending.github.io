@@ -20,6 +20,7 @@
   "routes": [
     { "pattern": "processpending.co.uk/checkout/*", "zone_name": "processpending.co.uk" },
     { "pattern": "processpending.co.uk/api/config", "zone_name": "processpending.co.uk" },
+    { "pattern": "processpending.co.uk/api/donations/*", "zone_name": "processpending.co.uk" },
     { "pattern": "processpending.co.uk/api/checkouts/*", "zone_name": "processpending.co.uk" },
     { "pattern": "processpending.co.uk/api/paypal/webhook", "zone_name": "processpending.co.uk" }
   ],

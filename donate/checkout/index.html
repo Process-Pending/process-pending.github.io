@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Feed the bots | Process Pending</title>
 <link rel="stylesheet" href="/checkout/checkout.css">
-<link rel="stylesheet" href="/donate/checkout/donation.css">
-<script defer src="/donate/checkout/donation.js"></script>
+<link rel="stylesheet" href="/donate/checkout/donation-v2.css">
+<script defer src="/donate/checkout/donation-v2.js"></script>
 </head>
 <body>
 <main class="checkout">
@@ -30,15 +30,15 @@
   </fieldset>
   <label for="donor-message">Message <span class="optional">(optional)</span></label>
   <textarea id="donor-message" maxlength="120" rows="3" placeholder="A note for Process Pending"></textarea>
-  <p class="hint">Your message will be passed to PayPal with the donation where supported. Avoid sensitive information.</p>
+  <p class="hint">Your message will be included in the PayPal order details. Avoid sensitive information.</p>
   <section class="payment-method" aria-labelledby="donation-heading">
     <div class="payment-heading">
       <h2 id="donation-heading">Donate with PayPal</h2>
       <span class="secure-label">Secure checkout</span>
     </div>
-    <div id="donation-button"></div>
+    <div id="donation-button"><button type="button" id="donate-submit" disabled><img src="/donate/checkout/paypal-donate.svg" alt="Donate with PayPal"></button></div>
     <p id="donation-status" role="status" aria-live="polite">Loading PayPal Donate…</p>
-    <p class="hint"><a id="donation-fallback" href="https://www.paypal.com/donate/?hosted_button_id=24AYZF5VBXBPC">Open the hosted PayPal donation page ↗</a></p>
+    <p class="hint" id="donation-fallback-wrap" hidden><a id="donation-fallback" href="https://www.paypal.com/donate/?hosted_button_id=24AYZF5VBXBPC">Open PayPal and enter your amount there ↗</a></p>
   </section>
   <p class="hint donation-terms">Donations are voluntary. They do not purchase a product, service or support. Process Pending is not a charity.</p>
   <p class="hint"><a href="/donate/">Why donate?</a></p>

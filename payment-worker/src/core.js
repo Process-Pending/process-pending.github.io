@@ -17,16 +17,37 @@ export function orderBody(checkoutId, reference) {
     application_context: { shipping_preference: 'NO_SHIPPING' }
   };
 }
-export function captureResult(order) {
+export function captureResult(order, expected = PRICE) {
   const units = order?.purchase_units;
   if (!Array.isArray(units) || units.length !== 1) return null;
   const captures = units[0]?.payments?.captures;
   if (!Array.isArray(captures) || captures.length !== 1) return null;
   const capture = captures[0];
-  if (capture?.amount?.currency_code !== PRICE.currency_code || capture?.amount?.value !== PRICE.value || typeof capture.id !== 'string') return null;
+  if (capture?.amount?.currency_code !== expected.currency_code || capture?.amount?.value !== expected.value || typeof capture.id !== 'string') return null;
   if (!['COMPLETED', 'PENDING', 'REFUNDED', 'PARTIALLY_REFUNDED', 'DECLINED', 'FAILED'].includes(capture.status)) return null;
   return { captureId: capture.id, status: capture.status };
 }
 export function sameOrigin(request) {
   return request.headers.get('Origin') === new URL(request.url).origin;
+}
+
+export function donationAmount(value) {
+  if (typeof value !== 'string' || !/^\d{1,6}\.\d{2}$/.test(value) || Number(value) <= 0) return null;
+  return { currency_code: 'GBP', value: Number(value).toFixed(2) };
+}
+export function donationMessage(value) {
+  if (typeof value !== 'string' || value.length > 120 || /[\u0000-\u001f\u007f]/.test(value)) return null;
+  return value.trim();
+}
+export function donationOrderBody(id, amount, message) {
+  return {
+    intent: 'CAPTURE',
+    purchase_units: [{
+      custom_id: id,
+      description: 'Process Pending — Feed the bots',
+      amount: { ...amount, breakdown: { item_total: { ...amount } } },
+      items: [{ name: 'Process Pending donation', ...(message ? { description: message } : {}), quantity: '1', unit_amount: { ...amount }, category: 'DONATION' }]
+    }],
+    application_context: { shipping_preference: 'NO_SHIPPING' }
+  };
 }

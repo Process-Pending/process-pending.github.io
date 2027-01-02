@@ -1,4 +1,4 @@
-import { PRICE, UUID, validOrderId, referenceValue, orderBody, captureResult, sameOrigin } from './core.js';
+import { PRICE, UUID, validOrderId, referenceValue, orderBody, captureResult, sameOrigin, donationAmount, donationMessage, donationOrderBody } from './core.js';
 
 const json = (data, status = 200) => Response.json(data, {
   status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }
@@ -98,11 +98,11 @@ export default {
         return await forward(checkoutStub(env, id), 'event', { event, order });
       } catch { return fail('WEBHOOK_PROCESSING_FAILED', 503); }
     }
-    const match = /^\/api\/checkouts\/([^/]+)\/(create|capture|status)$/.exec(path);
+    const match = /^\/api\/(checkouts|donations)\/([^/]+)\/(create|capture|status)$/.exec(path);
     if (match && request.method === 'POST') {
       if (!configured(env)) return fail('SANDBOX_NOT_CONFIGURED', 503);
       if (!sameOrigin(request)) return fail('ORIGIN_DENIED', 403);
-      if (!UUID.test(match[1])) return fail('INVALID_CHECKOUT', 400);
+      if (!UUID.test(match[2])) return fail('INVALID_CHECKOUT', 400);
       try {
         const ip = request.headers.get('CF-Connecting-IP') || 'local';
         const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -110,8 +110,8 @@ export default {
         const allowed = await limiter.fetch('https://limit.internal/');
         if (!allowed.ok) return fail('RATE_LIMITED', 429);
         const data = await readJson(request);
-        if (!data || typeof data !== 'object' || (match[2] === 'create' && data.checkoutId !== match[1])) return fail('INVALID_CHECKOUT', 400);
-        return await forward(checkoutStub(env, match[1]), match[2], data);
+        if (!data || typeof data !== 'object' || (match[3] === 'create' && data.checkoutId !== match[2])) return fail('INVALID_CHECKOUT', 400);
+        return await forward(checkoutStub(env, match[2]), match[3], { ...data, kind: match[1] === 'donations' ? 'donation' : 'deposit' });
       } catch { return fail('INVALID_REQUEST', 400); }
     }
     if (path.startsWith('/api/')) return fail('NOT_FOUND', 404);
@@ -152,21 +152,29 @@ export class Checkout {
     const storage = this.state.storage;
     let record = await storage.get('checkout');
     if (action === 'create') {
-      const reference = referenceValue(data.reference);
-      if (!UUID.test(data.checkoutId || '') || !reference) return fail('INVALID_REFERENCE', 400);
-      if (record && (record.id !== data.checkoutId || record.reference !== reference)) return fail('CHECKOUT_CONFLICT', 409);
+      const isDonation = data.kind === 'donation';
+      const amount = isDonation ? donationAmount(data.amount) : null;
+      const note = isDonation ? donationMessage(data.message ?? '') : '';
+      const reference = isDonation ? 'Donation' : referenceValue(data.reference);
+      if (!UUID.test(data.checkoutId || '') || !reference || (isDonation && (!amount || note === null))) return fail('INVALID_REFERENCE', 400);
+      if (record && (record.id !== data.checkoutId || record.reference !== reference ||
+          (record.kind || 'deposit') !== (isDonation ? 'donation' : 'deposit') ||
+          (isDonation && (record.amount?.value !== amount.value || record.message !== note)))) return fail('CHECKOUT_CONFLICT', 409);
       if (!record) {
-        record = { id: data.checkoutId, reference, createRequestId: crypto.randomUUID(), captureRequestId: crypto.randomUUID(), status: 'CREATING', createdAt: new Date().toISOString() };
+        record = { id: data.checkoutId, reference, ...(isDonation ? { kind: 'donation', amount, message: note } : {}), createRequestId: crypto.randomUUID(), captureRequestId: crypto.randomUUID(), status: 'CREATING', createdAt: new Date().toISOString() };
         await storage.put('checkout', record);
       }
       if (!record.orderId) {
         if (Date.now() - Date.parse(record.createdAt) > 5 * 60 * 60 * 1000) return fail('RECONCILIATION_REQUIRED', 409);
         try {
-          const order = await paypal(this.env, '/v2/checkout/orders', 'POST', orderBody(record.id, record.reference), record.createRequestId);
+          const order = await paypal(this.env, '/v2/checkout/orders', 'POST', (record.kind === 'donation' ? donationOrderBody(record.id, record.amount, record.message) : orderBody(record.id, record.reference)), record.createRequestId);
           if (!validOrderId(order.id)) return fail('INVALID_PAYPAL_RESPONSE', 502);
           record.orderId = order.id; record.status = 'CREATED';
           await storage.put('checkout', record);
-        } catch { return fail('CREATE_RETRY', 503); }
+        } catch (error) {
+          if (record.kind === 'donation' && error instanceof PayPalError && error.status === 403) return fail('DONATION_NOT_ENABLED', 403);
+          return fail('CREATE_RETRY', 503);
+        }
       }
       return json({ orderId: record.orderId, status: record.status });
     }
@@ -177,7 +185,7 @@ export class Checkout {
       const eventId = data.event?.id;
       if (typeof eventId !== 'string' || eventId.length > 128) return fail('INVALID_EVENT', 400);
       if (await storage.get('event:' + eventId)) return json({ received: true });
-      const capture = captureResult(data.order);
+      const capture = captureResult(data.order, record.amount || PRICE);
       if (capture) {
         record.captureId = capture.captureId;
         record.status = capture.status;
@@ -191,7 +199,7 @@ export class Checkout {
     if (record.status === 'PENDING') {
       try {
         const current = await paypal(this.env, '/v2/checkout/orders/' + record.orderId);
-        const capture = captureResult(current);
+        const capture = captureResult(current, record.amount || PRICE);
         if (!capture || current.purchase_units?.[0]?.custom_id !== record.id) return fail('CAPTURE_RETRY', 503);
         record.status = capture.status; record.captureId = capture.captureId;
         await storage.put('checkout', record);
@@ -208,7 +216,7 @@ export class Checkout {
       catch { return fail('CAPTURE_RETRY', 503); }
     }
     if (order.id !== record.orderId || order.purchase_units?.[0]?.custom_id !== record.id) return fail('ORDER_MISMATCH', 409);
-    const capture = captureResult(order);
+    const capture = captureResult(order, record.amount || PRICE);
     if (!capture) return fail('CAPTURE_RETRY', 503);
     record.status = capture.status; record.captureId = capture.captureId;
     await storage.put('checkout', record);
