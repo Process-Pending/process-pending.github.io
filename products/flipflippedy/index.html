@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FlipFlippedy — Universal File Converter | Process Pending</title>
-<meta name="description" content="FlipFlippedy is a native file converter in development for Mac, iPad and iPhone. Explore the planned features.">
+<meta name="description" content="Explore FlipFlippedy, a native file converter for Mac, iPad and iPhone. Convert images, video, audio, text and tables on your device.">
 <link rel="canonical" href="https://processpending.co.uk/products/flipflippedy/">
 <link rel="icon" href="/media/flipflippedy-app-icon.png" type="image/png">
 <link rel="stylesheet" href="/style.css?v=12">
 <link rel="stylesheet" href="/process-footer-v2.css">
-<link rel="stylesheet" href="/media/flipflippedy.css">
+<link rel="stylesheet" href="/media/flipflippedy.css?v=4">
 <script>(d=>{d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')})(document.documentElement)</script>
 <script type="module" src="/site.js?v=2"></script>
 <script defer src="/process-footer-motion-v1.js"></script>
@@ -34,42 +34,52 @@
         <div class="product-identity"><img src="/media/flipflippedy-app-icon.png" width="64" height="64" alt=""><div class="eyebrow">Coming soon</div></div>
         <h1>Flip<span>Flippedy.</span></h1>
         <p class="lead">Universal File Converter</p>
-        <p>Convert files with a lightweight, native app designed for Mac, iPad and iPhone. FlipFlippedy is currently in development.</p>
-        <a class="button" href="#features">Explore planned features ↓</a>
+        <p>Convert images, video, audio, text and tables on your own device. Queue files, choose an output format and keep your originals untouched. FlipFlippedy is in development for Mac, iPad and iPhone.</p>
+        <a class="button" href="#features">Explore features ↓</a>
       </div>
-      <figure class="shot" data-stage="frame">
-        <div class="flip-preview" aria-hidden="true"><div class="flip-window"><div class="flip-window-bar">● ● ● <span>FlipFlippedy</span></div><strong>Convert files</strong><div class="flip-drop">⇄ &nbsp; Drop files here</div><div class="flip-file">Photo.jpg <b>PNG</b></div><div class="flip-file">Clip.mov <b>MP4</b></div></div></div>
-        <figcaption>Concept illustration. The final interface may change.</figcaption>
+      <figure class="shot flip-figure" data-stage="frame">
+        <div class="flip-screen-shell"><img src="/media/flipflippedy-convert-v1.webp" alt="FlipFlippedy’s native Convert files screen with files ready for conversion" width="1800" height="1175" fetchpriority="high"></div>
+        <figcaption>FlipFlippedy · iPad Convert screen · Simulator build</figcaption>
       </figure>
     </div>
   </div>
 </section>
-<section class="flip-teaser" aria-labelledby="teaser-title">
+<section class="flip-gallery" aria-labelledby="gallery-title">
   <div class="wrap">
-    <div class="eyebrow">Product preview</div>
-    <h2 id="teaser-title">A first look at FlipFlippedy</h2>
-    <p class="teaser-intro">A short concept teaser for the planned file-conversion experience. Use the player controls to hear the narration and background audio.</p>
-    <video controls playsinline preload="metadata" poster="/media/flipflippedy-teaser-poster-v2.jpg" aria-label="Narrated concept teaser for FlipFlippedy with background audio">
-      <source src="/media/flipflippedy-teaser-v2.mp4" type="video/mp4">
-      Your browser does not support embedded video. <a href="/media/flipflippedy-teaser-v2.mp4">Download the FlipFlippedy teaser</a>.
-    </video>
-    <p class="teaser-note">Concept preview only. The interface, format support and features may change before release.</p>
+    <div class="eyebrow">Inside the app</div>
+    <h2 id="gallery-title">See the workflow</h2>
+    <p class="flip-intro">A look at the current native interface, captured from the app’s simulator build using test files.</p>
+    <div class="flip-gallery-grid">
+      <figure class="flip-gallery-card">
+        <div class="flip-gallery-image"><a class="flip-image-link" href="/media/flipflippedy-mobile-v1.webp" target="_blank" rel="noopener" aria-label="Open the full-size iPhone file screen (opens in a new tab)"><img src="/media/flipflippedy-mobile-v1.webp" alt="The iPhone Convert files screen showing three files and their output formats" width="828" height="1800" loading="lazy"></a></div>
+        <figcaption><span class="flip-kicker">01 · Files</span><strong>Review your batch</strong><span>Choose an output format for each file before starting the conversion.</span></figcaption>
+      </figure>
+      <figure class="flip-gallery-card">
+        <div class="flip-gallery-image"><a class="flip-image-link" href="/media/flipflippedy-options-v1.webp" target="_blank" rel="noopener" aria-label="Open the full-size iPhone options screen (opens in a new tab)"><img src="/media/flipflippedy-options-v1.webp" alt="Conversion options for an image on iPhone" width="828" height="1800" loading="lazy"></a></div>
+        <figcaption><span class="flip-kicker">02 · Options</span><strong>Choose the details</strong><span>Set the output format and the options available for that file, including metadata and image size.</span></figcaption>
+      </figure>
+      <figure class="flip-gallery-card">
+        <div class="flip-gallery-image"><a class="flip-image-link" href="/media/flipflippedy-queue-v1.webp" target="_blank" rel="noopener" aria-label="Open the full-size iPhone queue screen (opens in a new tab)"><img src="/media/flipflippedy-queue-v1.webp" alt="The iPhone Queue screen showing three completed conversions" width="828" height="1800" loading="lazy"></a></div>
+        <figcaption><span class="flip-kicker">03 · Queue</span><strong>Follow each result</strong><span>Review completed files and retry a failed conversion without stopping the rest of the batch.</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 <section class="workflow lime" id="features" data-band data-stage="field">
   <div class="wrap">
-    <div class="eyebrow">In development</div>
-    <h2>Planned features</h2>
+    <div class="eyebrow">Features</div>
+    <h2>Built for everyday conversion</h2>
     <ol class="flow">
-      <li><span>Simple conversion<small>Choose files, select an available output format and convert with clear progress.</small></span></li>
-      <li><span>Batch workflows<small>Queue multiple files and review results together.</small></span></li>
-      <li><span>Private by design<small>Local processing is planned, with control over file metadata.</small></span></li>
-      <li><span>Native Apple experience<small>Accessible controls and layouts adapted for macOS, iPadOS and iOS.</small></span></li>
-      <li><span>Optional Pro tools<small>Saved presets, advanced media controls and metadata tools are planned.</small></span></li>
+      <li><span>Images and documents<small>Open JPEG, PNG, HEIC, AVIF, TIFF, WebP, GIF and BMP images. Save supported images as JPEG, PNG, HEIC, AVIF, TIFF or a single-page PDF.</small></span></li>
+      <li><span>Video and audio<small>Convert MP4, MOV and M4V video or extract M4A audio. Open MP3, M4A, WAV, AIFF, CAF and FLAC, with M4A, WAV, AIFF, CAF or FLAC output where supported.</small></span></li>
+      <li><span>Text and tables<small>Convert TXT and RTF, extract selectable text from PDFs, and switch between CSV, TSV and flat JSON tables.</small></span></li>
+      <li><span>Private, on-device processing<small>Files stay on your device. Keep metadata, remove location or strip metadata where supported. No account, ads or tracking.</small></span></li>
+      <li><span>Batch conversion and optional Pro<small>Convert batches for free and review the queue and history. Pro adds saved presets, advanced media controls, metadata editing and unlimited upscaling. Supported devices can upscale images and video 2× or 4×, with one free upscale in the App Store edition.</small></span></li>
     </ol>
+    <p class="flip-format-note">Available options depend on the source file and device. Office documents, scanned PDF text recognition and MP3 output are not supported.</p>
   </div>
 </section>
-<section class="install" data-stage="field"><div class="wrap"><h2>Availability</h2><p class="lead">Release date and final format support will be announced when ready.</p><p>The planned base price is £9.99, with optional paid extras. Platform availability and pricing may change.</p><a class="button secondary" href="mailto:info@processpending.co.uk?subject=FlipFlippedy%20enquiry">Enquire about FlipFlippedy ↗</a></div></section>
+<section class="install" data-stage="field"><div class="wrap"><h2>Availability</h2><p class="lead">FlipFlippedy is in development. No public release date has been announced.</p><p>The planned App Store price is £9.99 with an optional £3.99 one-time Pro upgrade. Mac requires Apple silicon and macOS 15 or later. iPhone and iPad require iOS or iPadOS 18 or later. Upscaling requires a supported device running version 26 or later.</p><a class="button secondary" href="mailto:info@processpending.co.uk?subject=FlipFlippedy%20enquiry">Enquire about FlipFlippedy ↗</a> <a class="button secondary" href="/products/flipflippedy/support/">Support</a> <a class="button secondary" href="/products/flipflippedy/privacy/">Privacy policy</a></div></section>
 </main>
 <footer id="contact">
   <div class="wrap">
