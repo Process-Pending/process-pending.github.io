@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project deposit | Process Pending</title>
+<link rel="stylesheet" href="/checkout/checkout.css">
+<script defer src="/checkout/checkout.js"></script>
+</head>
+<body>
+<main class="checkout">
+  <a class="brand" href="https://processpending.co.uk/"><span aria-hidden="true">»</span> Process <b>Pending</b></a>
+  <p class="badge" id="environment-label">PAYMENT CHECKOUT</p>
+  <h1>Project deposit</h1>
+  <p>For a project already agreed with Process Pending.</p>
+  <div class="price"><span>One-time deposit</span><strong>£50.00</strong></div>
+  <form id="reference-form">
+    <label for="reference">Project or estimate reference</label>
+    <input id="reference" name="reference" minlength="2" maxlength="80" required autocomplete="off" placeholder="e.g. PP-EST-001">
+    <p class="hint">Use a project reference without personal information.</p>
+  </form>
+  <p class="hint deposit-terms">The deposit comes off your final price. It is non-refundable except where the law gives you a right to a refund or we can’t do the work. Consumers can cancel within 14 days of agreeing the work. If you asked us to start within those 14 days, we may keep a fair amount for work already done.</p>
+  <section id="payment-method" class="payment-method" aria-labelledby="payment-heading">
+    <div class="payment-heading">
+      <h2 id="payment-heading">Payment method</h2>
+      <span class="secure-label"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V6a3 3 0 0 1 6 0v2"/></svg> Secure checkout</span>
+    </div>
+    <div id="paypal-container"></div>
+    <p class="hint payment-hint">Continue to PayPal to approve your payment.</p>
+  </section>
+  <button id="retry" type="button" hidden>Retry payment confirmation</button>
+  <button id="reset" type="button" hidden>Start another test</button>
+  <p id="result" role="status" aria-live="polite">Loading sandbox checkout…</p>
+  <p class="hint" id="environment-note" hidden></p>
+  <p id="fallback" hidden><a href="https://www.paypal.com/ncp/payment/PLB-JKEHGZRJYTB6">Continue using the PayPal payment link ↗</a></p>
+</main>
+</body>
+</html>

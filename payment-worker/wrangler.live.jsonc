@@ -1,0 +1,27 @@
+{
+  "name": "process-pending-payments",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "assets": {
+    "directory": "../checkout",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CHECKOUTS", "class_name": "Checkout" },
+      { "name": "RATE_LIMITS", "class_name": "RateLimit" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Checkout", "RateLimit"] }
+  ],
+  "routes": [
+    { "pattern": "processpending.co.uk/checkout/*", "zone_name": "processpending.co.uk" },
+    { "pattern": "processpending.co.uk/api/config", "zone_name": "processpending.co.uk" },
+    { "pattern": "processpending.co.uk/api/checkouts/*", "zone_name": "processpending.co.uk" },
+    { "pattern": "processpending.co.uk/api/paypal/webhook", "zone_name": "processpending.co.uk" }
+  ],
+  "vars": { "PAYPAL_ENV": "live", "ENABLE_LIVE_PAYMENTS": "no" }
+}

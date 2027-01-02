@@ -1,0 +1,21 @@
+{
+  "name": "process-pending-payments-sandbox",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../checkout",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CHECKOUTS", "class_name": "Checkout" },
+      { "name": "RATE_LIMITS", "class_name": "RateLimit" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Checkout", "RateLimit"] }
+  ],
+  "vars": { "PAYPAL_ENV": "sandbox" }
+}
