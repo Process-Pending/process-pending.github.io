@@ -67,4 +67,8 @@ The website's deposit links point to `/checkout/` in this branch. Keep these cha
 5. After reviewing privacy, terms, refund handling, storage retention and monitoring, change `ENABLE_LIVE_PAYMENTS` to `yes` in the live config and redeploy. Verify `/api/config` reports `live`, and check the checkout page. A real charge requires separate approval.
 6. Publish the website changes to GitHub Pages and verify the deposit links. If anything fails, restore the hosted payment links and disable the Worker routes. Preserve records for reconciliation.
 
-The sandbox and live Worker names and storage are separate. The `wrangler.live.jsonc` file is a deployment template and is disabled as checked in.
+The sandbox and live Worker names and storage are separate. The live config has been enabled for the deployed Worker. Set `ENABLE_LIVE_PAYMENTS` to `no` and redeploy to stop new checkout activity if needed.
+
+## Deployment record
+
+Live Cloudflare Worker `process-pending-payments` is routed to the checkout and payment API paths. PayPal live OAuth was verified without a charge. The live app webhook is registered for capture completion, denial and refund. A real transaction and webhook delivery have not been tested.

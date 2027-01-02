@@ -66,7 +66,10 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     if (path === '/api/config' && request.method === 'GET') {
-      if (!configured(env)) return fail('SANDBOX_NOT_CONFIGURED', 503);
+      if (!configured(env)) return fail('PAYMENTS_NOT_CONFIGURED', 503);
+      if (env.PAYPAL_ENV === 'live') {
+        try { await token(env); } catch { return fail('PAYPAL_AUTH_UNAVAILABLE', 503); }
+      }
       return json({ clientId: env.PAYPAL_CLIENT_ID, currency: PRICE.currency_code, amount: PRICE.value, environment: env.PAYPAL_ENV });
     }
     if (path === '/api/paypal/webhook' && request.method === 'POST') {

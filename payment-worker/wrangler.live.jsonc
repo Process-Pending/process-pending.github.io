@@ -23,5 +23,5 @@
     { "pattern": "processpending.co.uk/api/checkouts/*", "zone_name": "processpending.co.uk" },
     { "pattern": "processpending.co.uk/api/paypal/webhook", "zone_name": "processpending.co.uk" }
   ],
-  "vars": { "PAYPAL_ENV": "live", "ENABLE_LIVE_PAYMENTS": "no" }
+  "vars": { "PAYPAL_ENV": "live", "ENABLE_LIVE_PAYMENTS": "yes" }
 }

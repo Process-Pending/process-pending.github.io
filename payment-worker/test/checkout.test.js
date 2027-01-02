@@ -104,7 +104,11 @@ test('verified webhook updates a checkout once', async () => {
     assert.equal(status.captureId, 'CAPTURE123456');
   } finally { globalThis.fetch = originalFetch; }
 });
-test('live payments require explicit enablement and a webhook ID', async () => {
+test('live payments require explicit enablement and a webhook ID', async t => {
+  t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(url, 'https://api-m.paypal.com/v1/oauth2/token');
+    return Response.json({ access_token: 'test-token', expires_in: 3600 });
+  });
   const live = { PAYPAL_ENV: 'live', PAYPAL_CLIENT_ID: 'test-id', PAYPAL_CLIENT_SECRET: 'test-secret' };
   const config = () => new Request('https://processpending.co.uk/api/config');
   assert.equal((await worker.fetch(config(), live)).status, 503);
